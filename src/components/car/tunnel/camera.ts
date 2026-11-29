@@ -1,17 +1,8 @@
 import { PerspectiveCamera } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-interface CameraEvents {
-  onChange: () => void;
-  onDragStart: () => void;
-  onDragEnd: () => void;
-}
-
 /** Creates a camera that orbits the origin, by itself or by dragging */
-export function createCameraRig(
-  canvas: HTMLCanvasElement,
-  { onChange, onDragStart, onDragEnd }: CameraEvents,
-) {
+export function createCameraRig(canvas: HTMLCanvasElement, onChange: () => void) {
   const camera = new PerspectiveCamera(28, 1, 0.1, 100);
   camera.position.set(5.6, 1.15, 4);
 
@@ -32,13 +23,10 @@ export function createCameraRig(
   controls.addEventListener('change', onChange);
   controls.addEventListener('start', () => {
     dragging = true;
-    controls.autoRotate = false;
-    onDragStart();
   });
   controls.addEventListener('end', () => {
     dragging = false;
     idleTime = 0;
-    onDragEnd();
   });
 
   /** Lets vertical swipes scroll the page. Must come after OrbitControls */

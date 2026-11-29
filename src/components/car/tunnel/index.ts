@@ -73,17 +73,7 @@ export function mountWindTunnel(
     if (animating) render();
   }
 
-  /** Changes the drawing resolution, then redraws */
-  function setResolution(maxRatio: number) {
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxRatio));
-    render();
-  }
-
-  const cameraRig = createCameraRig(renderer.domElement, {
-    onChange: render,
-    onDragStart: () => setResolution(1),
-    onDragEnd: () => setResolution(1.5),
-  });
+  const cameraRig = createCameraRig(renderer.domElement, render);
 
   const resizeObserver = new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = container;

@@ -6,7 +6,6 @@ export function createRenderer(container: HTMLElement) {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
   renderer.toneMapping = NeutralToneMapping;
-  renderer.domElement.classList.add('block');
   container.appendChild(renderer.domElement);
 
   return renderer;
