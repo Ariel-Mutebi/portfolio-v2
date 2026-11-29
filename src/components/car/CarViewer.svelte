@@ -1,7 +1,12 @@
 <script lang="ts">
   import { mountWindTunnel, type SceneStatus } from './scene.ts';
 
-  let { modelUrl }: { modelUrl: string } = $props();
+  interface Props {
+    modelUrl: string;
+    airflowUrl: string;
+  }
+
+  let { modelUrl, airflowUrl }: Props = $props();
 
   let status = $state<SceneStatus>('loading');
 
@@ -20,6 +25,7 @@
     {@attach (element) =>
       mountWindTunnel(element, {
         modelUrl,
+        airflowUrl,
         onStatusChange: (next) => (status = next),
       })}
   ></div>
