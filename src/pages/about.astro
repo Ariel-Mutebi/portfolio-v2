@@ -4,9 +4,10 @@ import modelUrl from "../assets/porsche.glb?url";
 import airflowUrl from "../data/airflow-paths.json?url";
 import shadowUrl from '../assets/car-shadow.bin?url';
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Content, frontmatter } from "../content/about.md";
 ---
 
-<BaseLayout title="Ariel Robert Mutebi | About" description="">
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
   <section>
     <div
       data-about-stage
@@ -29,14 +30,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       class="text-ebony-900 space-y-8 py-16 px-6 lg:text-xl lg:ml-auto
         lg:min-h-dvh lg:w-1/2 lg:px-16 lg:pt-[150dvh] lg:pb-120"
     >
-      {Array.from({ length: 4 }, () => (
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat.
-        </p>
-      ))}
+      <Content />
     </article>
   </section>
 </BaseLayout>
@@ -66,3 +60,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     });
   });
 </script>
+
+<style>
+  @reference "../styles/global.css";
+
+  article :global(h1) {
+    @apply text-6xl font-medium text-steel-950;
+  }
+</style>
