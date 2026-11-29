@@ -229,7 +229,7 @@ The model and paths load in parallel. If the paths fail to load, the car can sti
 
 ### 5. Shaders (`src/scenes/wind-tunnel/shaders/`)
 
-- **`floor.vert` / `floor.frag`**: draw the grid and a fixed, soft shadow. The shadow is not calculated from the lights or car geometry.
+- **`floor.vert` / `floor.frag`**: draw the grid and a a baked contact and ambient shadow based on the car's shape
 - **`airflow.vert`**: widens each path into a ribbon that faces the screen.
 - **`airflow.frag`**: draws the moving pulses, soft edges and opening sweep.
 

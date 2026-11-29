@@ -2,7 +2,10 @@ uniform vec3 uGridColor;
 uniform float uTintStrength;
 uniform float uLineStrength;
 uniform vec3 uShadowColor;
-uniform float uShadowStrength;
+uniform sampler2D uShadowMap;
+uniform vec2 uShadowArea;
+uniform float uContactStrength;
+uniform float uAmbientStrength;
 
 varying vec2 vPoint;
 
@@ -13,9 +16,16 @@ void main() {
 
   float fade = 1.0 - smoothstep(2.0, 4.8, length(vPoint));
   float grid = (uTintStrength + uLineStrength * line) * fade;
-  float shadow = uShadowStrength * (1.0 - smoothstep(0.5, 1.2, length(vPoint / vec2(1.05, 2.2))));
 
-  /** Layers the shadow over the grid */
+  /** The plane's Y axis points along negative Z once it's laid flat */
+  vec2 shadowUv = vec2(vPoint.x, -vPoint.y) / uShadowArea + 0.5;
+  vec2 layers = texture2D(uShadowMap, shadowUv).rg;
+  vec2 inside = step(vec2(0.0), shadowUv) * step(shadowUv, vec2(1.0));
+
+  float shadow = 1.0 -
+    (1.0 - layers.r * uContactStrength) * (1.0 - layers.g * uAmbientStrength);
+  shadow *= inside.x * inside.y;
+
   float alpha = shadow + grid * (1.0 - shadow);
   vec3 color = (uShadowColor * shadow + uGridColor * grid * (1.0 - shadow)) / max(alpha, 0.0001);
 

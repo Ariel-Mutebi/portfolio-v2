@@ -2,6 +2,7 @@
 import CarViewer from "../components/car/CarViewer.svelte";
 import modelUrl from "../assets/porsche.glb?url";
 import airflowUrl from "../data/airflow-paths.json?url";
+import shadowUrl from '../assets/car-shadow.bin?url';
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -19,7 +20,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           after:pointer-events-none after:absolute after:inset-x-0 after:top-full
           after:h-10 after:bg-ebony-50 lg:after:hidden"
       >
-        <CarViewer {modelUrl} {airflowUrl} client:load />
+        <CarViewer {modelUrl} {airflowUrl} {shadowUrl} client:load />
       </div>
     </div>
 

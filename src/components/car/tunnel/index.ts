@@ -10,19 +10,26 @@ import { createStudioEnvironment } from './environment.ts';
 import { disposeModel, loadCarModel } from './model.ts';
 import { createRenderer } from './renderer.ts';
 import { createTunnel } from './tunnel.ts';
+import { loadShadow } from './shadow.ts';
 
 export type SceneStatus = 'loading' | 'ready' | 'error';
 
 interface WindTunnelOptions {
   modelUrl: string;
   airflowUrl: string;
+  shadowUrl: string;
   onStatusChange?: (status: SceneStatus) => void;
 }
 
 /** Mounts the scene in a container and returns its cleanup function */
 export function mountWindTunnel(
   container: HTMLElement,
-  { modelUrl, airflowUrl, onStatusChange }: WindTunnelOptions,
+  {
+    modelUrl,
+    airflowUrl,
+    shadowUrl,
+    onStatusChange,
+  }: WindTunnelOptions,
 ) {
   onStatusChange?.('loading');
 
@@ -106,14 +113,14 @@ export function mountWindTunnel(
     return undefined;
   });
 
-  Promise.all([loadCarModel(modelUrl), pathsRequest])
-    .then(([car, paths]) => {
+  Promise.all([loadCarModel(modelUrl), pathsRequest, loadShadow(shadowUrl)])
+    .then(([car, paths, shadowData]) => {
       /** The visitor may have left while the files were loading */
       if (disposed) return disposeModel(car);
 
       model = car;
       const floorY = new Box3().setFromObject(car).min.y;
-      tunnel = createTunnel(floorY);
+      tunnel = createTunnel(floorY, shadowData);
       scene.add(car, tunnel.group);
 
       if (paths) {

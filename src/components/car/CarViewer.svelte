@@ -4,9 +4,10 @@
   interface Props {
     modelUrl: string;
     airflowUrl: string;
+    shadowUrl: string;
   }
 
-  let { modelUrl, airflowUrl }: Props = $props();
+  let { modelUrl, airflowUrl, shadowUrl }: Props = $props();
   let status = $state<SceneStatus>('loading');
 
   $effect(() => {
@@ -25,6 +26,7 @@
     mountWindTunnel(element, {
       modelUrl,
       airflowUrl,
+      shadowUrl,
       onStatusChange: (next) => (status = next),
     })}
 ></div>

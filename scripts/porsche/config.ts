@@ -26,4 +26,4 @@ export const SHADOW_SIZE = {
   width: 3.6,
   length: 6,
 };
-export const SHADOW_OUTPUT = resolve('src/data/car-shadow.bin');
+export const SHADOW_OUTPUT = resolve('src/assets/car-shadow.bin');
