@@ -14,7 +14,7 @@
 
 <div class="relative h-dvh w-full">
   <div
-    class="h-full w-full cursor-grab overflow-hidden bg-linear-to-b from-white via-steel-50 via-55% to-white active:cursor-grabbing"
+    class="h-full w-full cursor-grab overflow-hidden bg-linear-to-b from-white via-ebony-50 via-55% to-white active:cursor-grabbing"
     role="img"
     aria-label="3D model of a Porsche 992 GT3 R race car"
     {@attach (element) =>

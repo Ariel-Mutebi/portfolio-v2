@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "bake:terrain": "node scripts/terrain/index.ts",
-    "pack:brick": "node scripts/ldraw/index.ts"
+    "pack:brick": "node scripts/ldraw/index.ts",
+    "bake:airflow": "node scripts/airflow/index.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -30,6 +31,9 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0"
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.3.0"
   }
 }

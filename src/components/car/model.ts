@@ -21,7 +21,7 @@ function normaliseModel(model: Object3D) {
   model.position.sub(center).multiplyScalar(scale);
 }
 
-/** Turns plain, opaque surfaces silver-grey */
+/** Turns plain, opaque surfaces a metallic white */
 function paintModel(model: Object3D) {
   model.traverse((object) => {
     if (!(object instanceof Mesh)) return;
@@ -30,9 +30,21 @@ function paintModel(model: Object3D) {
       if (!(material instanceof MeshStandardMaterial)) continue;
       if (material.map || material.transparent) continue;
 
-      material.color.set(threeColor('--color-ebony-200'));
-      material.metalness = 0.25;
+      material.color.set(threeColor('--color-white'));
+      material.metalness = 1.0;
       material.roughness = 0.4;
+    }
+  });
+}
+
+/** Hides the overlays that simulate spinning wheels */
+function hideWheelBlur(model: Object3D) {
+  model.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+
+    const materials = [object.material].flat();
+    if (materials.some((material) => material.name.startsWith('EXT_RIM_BLUR'))) {
+      object.visible = false;
     }
   });
 }
@@ -45,6 +57,7 @@ export async function loadCarModel(url: string) {
   const { scene: model } = await loader.loadAsync(url);
   normaliseModel(model);
   paintModel(model);
+  hideWheelBlur(model);
 
   return model;
 }

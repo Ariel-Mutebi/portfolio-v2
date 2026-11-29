@@ -4,7 +4,7 @@ import { WebGLRenderer, NeutralToneMapping } from 'three';
 export function createRenderer(container: HTMLElement) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
   renderer.toneMapping = NeutralToneMapping;
   renderer.domElement.classList.add('block');
   container.appendChild(renderer.domElement);
