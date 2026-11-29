@@ -6,5 +6,57 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Ariel Robert Mutebi | About" description="">
-  <CarViewer {modelUrl} {airflowUrl} client:load />
+  <section>
+    <div
+      data-about-stage
+      class="pointer-events-none sticky top-0 flex h-dvh items-center"
+    >
+      <div
+        data-about-frame
+        class="pointer-events-auto aspect-video w-[min(100%,calc(100dvh*16/9))] shrink-0 origin-left"
+      >
+        <CarViewer {modelUrl} {airflowUrl} client:load />
+      </div>
+    </div>
+
+    <article
+      data-about-text
+      class="text-xl text-ebony-900 space-y-8 lg:ml-auto lg:min-h-dvh lg:w-1/2 lg:px-16 lg:pt-[150dvh] lg:pb-120"
+    >
+      {Array.from({ length: 4 }, () => (
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat.
+        </p>
+      ))}
+    </article>
+  </section>
 </BaseLayout>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+  const FRAME_WIDTH = 0.5;
+
+  const stage = document.querySelector<HTMLElement>("[data-about-stage]")!;
+  const frame = document.querySelector<HTMLElement>("[data-about-frame]")!;
+
+  gsap.matchMedia().add("(min-width: 1024px)", () => {
+    gsap.to(frame, {
+      /** offsetLeft and offsetWidth ignore transforms, so refreshes stay accurate */
+      scale: () => (stage.clientWidth * FRAME_WIDTH) / frame.offsetWidth,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "[data-about-text]",
+        start: "top bottom",
+        end: "top top",
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+  });
+</script>
