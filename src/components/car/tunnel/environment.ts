@@ -7,7 +7,7 @@ import {
   Scene,
   type WebGLRenderer
 } from 'three';
-import { threeColor } from '../../lib/colors.ts';
+import { threeColor } from '../../../lib/colors.ts';
 
 /** Builds the reflections: a grey room with long light panels */
 export function createStudioEnvironment(renderer: WebGLRenderer) {

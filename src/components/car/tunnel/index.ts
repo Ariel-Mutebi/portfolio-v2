@@ -7,9 +7,9 @@ import {
 import { createCameraRig } from './camera.ts';
 import { createAirflow, loadAirflowPaths } from './airflow.ts';
 import { createStudioEnvironment } from './environment.ts';
-import { disposeModel, loadCarModel } from './model';
+import { disposeModel, loadCarModel } from './model.ts';
 import { createRenderer } from './renderer.ts';
-import { createTunnel } from './tunnel';
+import { createTunnel } from './tunnel.ts';
 
 export type SceneStatus = 'loading' | 'ready' | 'error';
 

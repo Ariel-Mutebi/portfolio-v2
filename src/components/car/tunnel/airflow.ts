@@ -11,14 +11,14 @@ import {
 } from 'three';
 import airflowVertexShader from './shaders/airflow.vert?raw';
 import airflowFragmentShader from './shaders/airflow.frag?raw';
-import { threeColor } from '../../lib/colors.ts';
+import { threeColor } from '../../../lib/colors.ts';
 
 /** Change the airflow's look here */
 const getAirflowAppearance = () => ({
-  color: threeColor('--color-ebony-800'),
+  color: threeColor('--color-steel-800'),
   width: 2,
   opacity: 0.75,
-  speed: 0.9,
+  speed: 3.0,
 });
 
 /** Downloads the baked paths and turns them into points */

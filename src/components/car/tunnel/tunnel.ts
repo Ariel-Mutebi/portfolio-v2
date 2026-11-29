@@ -12,7 +12,7 @@ import {
 } from 'three';
 import floorVertexShader from './shaders/floor.vert?raw';
 import floorFragmentShader from './shaders/floor.frag?raw';
-import { threeColor } from '../../lib/colors.ts';
+import { threeColor } from '../../../lib/colors.ts';
 
 /** Change the floor's look here. Strengths range from 0 to 1 */
 const getFloorAppearance = () => ({

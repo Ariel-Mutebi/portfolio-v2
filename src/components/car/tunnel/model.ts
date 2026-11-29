@@ -8,7 +8,7 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { threeColor } from '../../lib/colors.ts';
+import { threeColor } from '../../../lib/colors.ts';
 
 /** Scales the model to 4 units long and centres it on the origin */
 function normaliseModel(model: Object3D) {

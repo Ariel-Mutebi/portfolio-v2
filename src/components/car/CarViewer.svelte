@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mountWindTunnel, type SceneStatus } from './scene.ts';
+  import { mountWindTunnel, type SceneStatus } from './tunnel/index.ts';
 
   interface Props {
     modelUrl: string;
