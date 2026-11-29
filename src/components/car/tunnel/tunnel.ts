@@ -20,7 +20,7 @@ const getFloorAppearance = () => ({
   shadowColor: threeColor('--color-ebony-950'),
   tintStrength: 0.08,
   lineStrength: 0.2,
-  shadowStrength: 1.0,
+  shadowStrength: 0.95,
 });
 
 function createFloor(floorY: number) {

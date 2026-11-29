@@ -2,6 +2,7 @@ uniform vec3 uColor;
 uniform float uOpacity;
 uniform float uSpeed;
 uniform float uTime;
+uniform float uReveal;
 
 varying float vSide;
 varying float vDistance;
@@ -14,7 +15,12 @@ void main() {
 
   float edge = 1.0 - smoothstep(0.4, 1.0, abs(vSide));
   float ends = smoothstep(0.0, 0.12, vProgress) * (1.0 - smoothstep(0.82, 1.0, vProgress));
-  float alpha = (0.12 + 0.88 * pulse) * edge * ends * uOpacity;
+
+  /** A soft leading edge that travels from the start of each line to its end */
+  float sweepEdge = uReveal * 1.15;
+  float sweep = 1.0 - smoothstep(sweepEdge - 0.15, sweepEdge, vProgress);
+
+  float alpha = (0.12 + 0.88 * pulse) * edge * ends * sweep * uOpacity;
 
   gl_FragColor = vec4(uColor, alpha);
 

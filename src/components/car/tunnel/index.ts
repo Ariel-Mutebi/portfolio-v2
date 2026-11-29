@@ -58,6 +58,7 @@ export function mountWindTunnel(
   function draw(time: number) {
     frame = 0;
     const animating = airflow !== undefined && !reducedMotion.matches;
+    if (reducedMotion.matches) airflow?.completeSweep();
 
     if (animating && previousTime !== undefined) {
       airflow?.update(Math.min((time - previousTime) / 1000, 0.1));

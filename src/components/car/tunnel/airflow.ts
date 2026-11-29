@@ -13,12 +13,14 @@ import airflowVertexShader from './shaders/airflow.vert?raw';
 import airflowFragmentShader from './shaders/airflow.frag?raw';
 import { threeColor } from '../../../lib/colors.ts';
 
-/** Change the airflow's look here */
+/** Change the airflow's look here. Times are in seconds */
 const getAirflowAppearance = () => ({
   color: threeColor('--color-steel-800'),
   width: 2,
   opacity: 0.75,
-  speed: 3.0,
+  speed: 3,
+  sweepDelay: 0.4,
+  sweepDuration: 1.5,
 });
 
 /** Downloads the baked paths and turns them into points */
@@ -94,6 +96,7 @@ export function createAirflow(paths: Vector3[][]) {
       uOpacity: { value: appearance.opacity },
       uSpeed: { value: appearance.speed },
       uTime: { value: 0 },
+      uReveal: { value: 0 },
       uResolution: { value: new Vector2(1, 1) },
     },
     transparent: true,
@@ -105,6 +108,9 @@ export function createAirflow(paths: Vector3[][]) {
 
   const mesh = new Mesh(geometry, material);
 
+  /** Starts below zero, so the still car is seen first */
+  let sweepTime = -appearance.sweepDelay;
+
   return {
     mesh,
     update(delta: number) {
@@ -113,6 +119,19 @@ export function createAirflow(paths: Vector3[][]) {
         material.uniforms.uTime.value + delta,
         1000,
       );
+
+      sweepTime += delta;
+      /** Eases in and out, staying between 0 and 1 */
+      material.uniforms.uReveal.value = MathUtils.smoothstep(
+        sweepTime,
+        0,
+        appearance.sweepDuration,
+      );
+    },
+    /** Shows the complete lines straight away */
+    completeSweep() {
+      sweepTime = appearance.sweepDuration;
+      material.uniforms.uReveal.value = 1;
     },
     resize(width: number, height: number) {
       material.uniforms.uResolution.value.set(width, height);

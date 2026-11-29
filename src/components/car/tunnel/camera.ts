@@ -12,8 +12,8 @@ export function createCameraRig(
   canvas: HTMLCanvasElement,
   { onChange, onDragStart, onDragEnd }: CameraEvents,
 ) {
-  const camera = new PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(4, 2, 5);
+  const camera = new PerspectiveCamera(28, 1, 0.1, 100);
+  camera.position.set(5.6, 1.15, 4);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableZoom = false;
