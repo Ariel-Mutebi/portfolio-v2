@@ -18,3 +18,12 @@ export const TOP_HEIGHTS = [0.15, 0.4, 0.65, 0.9];
 export const SIDE_HEIGHTS = [0.25, 0.5];
 export const SIDE_OFFSETS = [0.15, 0.4, 0.65];
 export const SAMPLE_RADIUS = 0.15;
+
+/** The texture size in pixels, and the floor area it covers in scene units */
+export const SHADOW_SIZE = {
+  columns: 128,
+  rows: 256,
+  width: 3.6,
+  length: 6,
+};
+export const SHADOW_OUTPUT = resolve('src/data/car-shadow.bin');

@@ -7,6 +7,11 @@ export interface CarPoint {
   z: number;
 }
 
+export interface CarMesh {
+  points: CarPoint[];
+  indices: number[];
+}
+
 /** Matches how Three.js's Box3 measures the model by default */
 const measureModel = (parts: Part[]) =>
   boundsOf(
@@ -25,12 +30,15 @@ export function prepareCar(parts: Part[]) {
   const scale = 4 / Math.max(...size);
   const floorY = (min[1] - center[1]) * scale;
 
-  const points = parts.filter(isSolid).flatMap(({ localPoints, matrix }) =>
-    localPoints.map(transformPoint(matrix)).map((point): CarPoint => {
+  const meshes = parts.filter(isSolid).map(({ localPoints, matrix, indices }) => ({
+    indices,
+    points: localPoints.map(transformPoint(matrix)).map((point): CarPoint => {
       const [x, y, z] = mapAxes((axis) => (point[axis] - center[axis]) * scale);
       return { x, height: y - floorY, z };
     }),
-  );
+  }));
 
-  return { points, floorY };
+  const points = meshes.flatMap((mesh) => mesh.points);
+
+  return { meshes, points, floorY };
 }

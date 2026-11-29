@@ -6,6 +6,7 @@ export interface Part {
   materialName: string;
   localPoints: vec3[];
   matrix: mat4;
+  indices: number[];
 }
 
 const flattenNodes = (node: Node): Node[] => [node, ...node.listChildren().flatMap(flattenNodes)];
@@ -15,12 +16,18 @@ const toParts = (node: Node): Part[] =>
     const positions = primitive.getAttribute('POSITION');
     if (!positions) throw new Error('A mesh has no positions');
 
+    const indices = primitive.getIndices()?.getArray();
+
     return {
       materialName: primitive.getMaterial()?.getName() ?? '',
       localPoints: Array.from(
         { length: positions.getCount() },
         (_, i) => positions.getElement(i, [0, 0, 0]) as vec3,
       ),
+      /** Without indices, every three vertices make a triangle */
+      indices: indices
+        ? Array.from(indices)
+        : Array.from({ length: positions.getCount() }, (_, i) => i),
       matrix: node.getWorldMatrix(),
     };
   });
