@@ -166,3 +166,112 @@ Each brick is packaged independently, so only the dependencies required by that 
 - No runtime requests for individual `.dat` dependencies.
 - Temporary downloaded files are removed after packing.
 - The Three.js packer is pinned to `r187` for version consistency.
+
+# Wind Tunnel About Hero
+
+An interactive Three.js view of a Porsche 992 GT3 R in a stylised wind tunnel, with animated airflow lines.
+
+The aim is to look convincing while keeping browser work low. Airflow paths are generated ahead of time, and the browser animates a pattern along them. This is a **procedural illustration**, not a computational fluid dynamics (CFD) simulation.
+
+## How it works
+
+### 1. Model optimisation
+
+The source model is compressed with the glTF Transform CLI:
+
+```bash
+gltf-transform optimize porsche_992_gt3_r.glb porsche.opt.glb \
+  --compress meshopt \
+  --texture-compress webp \
+  --texture-size 1024
+```
+
+This reduced the model from 36.63 MB to 3.45 MB. The optimiser also simplifies and joins meshes, so check the result visually after rebuilding it. The result lives at `src/assets/porsche.opt.glb`.
+
+The separate decal image is intentionally left out in favour of a plain test-model look.
+
+### 2. Airflow bake (`scripts/airflow/`)
+
+Run `pnpm run bake:airflow`. The script runs directly in Node as TypeScript. Node does not type-check it.
+
+- **`config.ts`**: input and output paths, flow direction, clearance and line layout.
+- **`geometry.ts`**: point transforms and bounding boxes.
+- **`read-model.ts`**: reads the optimised GLB.
+- **`car.ts`**: normalises the model and excludes wheel-blur parts.
+- **`profiles.ts`**: samples and smooths the car's outline.
+- **`paths.ts`**: bends the top and side lines around that outline.
+- **`index.ts`**: runs the pipeline and writes `src/data/airflow-paths.json`.
+
+For an unobstructed distance `offset` and a smoothed car outline `surface`, a line's new distance is based on `sqrt(offset² + surface²)`. A clearance gap is added to `surface` near the body. Top lines measure distance from the floor, and side lines from the centre.
+
+Outline sampling uses vertices near selected lanes and heights, so clearance must be checked visually. It does not guarantee that lines never intersect the model.
+
+The generated JSON is committed. The site build does not regenerate it.
+
+### 3. Page integration
+
+- **`src/pages/about.astro`** imports the model and path data with `?url`, then passes both URLs to the viewer. It uses `client:load`.
+- **`src/components/CarViewer.svelte`** provides the container and status text. It attaches the scene with `{@attach}` and contains no Three.js logic.
+
+### 4. Scene (`src/car/tunnel/`)
+
+`mountWindTunnel()` creates the scene and returns its cleanup function.
+
+- **`index.ts`**: loading, animation loop, observers and cleanup.
+- **`renderer.ts`**: WebGL renderer, pixel ratio and tone mapping.
+- **`camera.ts`**: framing, drag controls and auto-rotation.
+- **`environment.ts`**: an environment map made from a virtual room and light panels.
+- **`model.ts`**: model loading, normalisation, paint, wheel-blur hiding and disposal.
+- **`tunnel.ts`**: floor and tunnel outlines.
+- **`airflow.ts`**: path loading, ribbon geometry and animation values.
+
+The model and paths load in parallel. If the paths fail to load, the car can still appear. If the model fails, the viewer shows an error.
+
+### 5. Shaders (`src/scenes/wind-tunnel/shaders/`)
+
+- **`floor.vert` / `floor.frag`**: draw the grid and a fixed, soft shadow. The shadow is not calculated from the lights or car geometry.
+- **`airflow.vert`**: widens each path into a ribbon that faces the screen.
+- **`airflow.frag`**: draws the moving pulses, soft edges and opening sweep.
+
+The paths stay still. `uTime` moves the pulses, and `uReveal` uncovers the lines from nose to tail. All airflow ribbons share one geometry and draw call.
+
+## Interaction
+
+- Dragging rotates the view. Zoom and pan are disabled.
+- Auto-rotation pauses during dragging and resumes after a delay.
+- Vertical touch swipes are left available for page scrolling.
+- Drawing pauses when the viewer is off-screen.
+- With reduced motion enabled, the airflow appears complete and still, and auto-rotation stops. Dragging still works.
+
+## Tuning cheatsheet
+
+| What | Where | Notes |
+|---|---|---|
+| Path layout and clearance | `scripts/bake-airflow/config.ts` | Re-bake after changes |
+| Flow direction | `config.ts` → `NOSE_DIRECTION` | Re-bake; pulses should travel nose to tail |
+| Path smoothing | `profiles.ts` → `smoothProfile` | Re-bake; check clearance |
+| Airflow appearance and timing | `airflow.ts` → `getAirflowAppearance` | Colour, width, opacity, speed and sweep |
+| Pulse shape and spacing | `airflow.frag` → `phase`, `pulse` | Spacing also affects travel speed |
+| Camera and rotation | `camera.ts` | Check wide and narrow screens through a full turn |
+| Resolution | `renderer.ts` and `index.ts` → `setResolution` | Keep initial and resting limits consistent |
+| Floor appearance | `tunnel.ts` → `getFloorAppearance` | Colours and strengths |
+| Tunnel outlines | `tunnel.ts` → `createFrames` | Shape, colour and opacity |
+| Car material | `model.ts` → `paintModel` | Affects plain, opaque materials, not just bodywork |
+| Reflections | `environment.ts` | Room colour also changes the light reaching the car |
+| Backdrop | `CarViewer.svelte` | Match its edges to the page background |
+
+## When to re-bake
+
+Run `pnpm run bake:airflow` after changing or re-optimising the model, or changing the path settings.
+
+`car.ts` and `model.ts` must use the same scaling and centring rules. They must also agree on which wheel-blur parts to exclude.
+
+## Performance notes
+- Pixel ratio is capped at `1`.
+- Airflow paths are precomputed. Ribbon geometry is built once in the browser.
+- Each airflow frame updates animation values without rebuilding geometry.
+- The scene has no real-time shadows or post-processing.
+- Moving airflow and auto-rotation require continuous redraws while visible.
+- Animation time steps are capped at 0.1 seconds, so motion slows below 10 FPS.
+- Software rendering such can cause stutter. Test performance on devices using GPU acceleration.
+- Cleanup stops drawing, disconnects listeners and disposes of scene resources.
