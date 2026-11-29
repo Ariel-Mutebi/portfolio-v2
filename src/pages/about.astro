@@ -9,11 +9,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section>
     <div
       data-about-stage
-      class="pointer-events-none sticky top-0 flex h-dvh items-center"
+      class="pointer-events-none sticky top-[min(0px,calc((56.25vw-100svh)/2))]
+        z-10 flex h-svh items-center lg:top-0 lg:h-dvh"
     >
       <div
         data-about-frame
-        class="pointer-events-auto aspect-video w-[min(100%,calc(100dvh*16/9))] shrink-0 origin-left"
+        class="pointer-events-auto aspect-video w-[min(100%,calc(100svh*16/9))] shrink-0
+          origin-left bg-ebony-50 lg:w-[min(100%,calc(100dvh*16/9))] relative
+          after:pointer-events-none after:absolute after:inset-x-0 after:top-full
+          after:h-10 after:bg-ebony-50 lg:after:hidden"
       >
         <CarViewer {modelUrl} {airflowUrl} client:load />
       </div>
@@ -21,7 +25,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <article
       data-about-text
-      class="text-xl text-ebony-900 space-y-8 lg:ml-auto lg:min-h-dvh lg:w-1/2 lg:px-16 lg:pt-[150dvh] lg:pb-120"
+      class="text-ebony-900 space-y-8 py-16 px-6 lg:text-xl lg:ml-auto
+        lg:min-h-dvh lg:w-1/2 lg:px-16 lg:pt-[150dvh] lg:pb-120"
     >
       {Array.from({ length: 4 }, () => (
         <p>
