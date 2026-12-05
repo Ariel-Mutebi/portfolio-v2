@@ -9,7 +9,7 @@
     {
       "filename": "Interfaces.md",
       "title": "User Interfaces",
-      "description": "I build fast, component-driven interfaces with a clear visual identity, using motion and graphics to help tell the story. The goal: easy to use, hard to forget.",
+      "description": "I build fast, component-driven interfaces with moments of playful interactions grounded in a consistent design system.",
       "skills": [
         {
           "name": "Svelte",
@@ -86,7 +86,7 @@
     {
       "filename": "Servers.md",
       "title": "Servers",
-      "description": "I build back ends with clear API contracts, validated inputs, and background jobs for slow work. My experience spans Mapka, a GIS mapping platform, and GrowthLog, a publishing platform I built.",
+      "description": "I build back ends with type-safe APIs, validated inputs, and background jobs. My experience spans Mapka, a GIS mapping platform, and GrowthLog, a blogging platform I built.",
       "skills": [
         {
           "name": "Node",
@@ -178,7 +178,7 @@
     {
       "filename": "DevOps.md",
       "title": "DevOps",
-      "description": "I care about shipping, not just building. For GrowthLog's MVP, I deployed CI-built containers to a VPS with Dokploy, with Cloudflare R2 for object storage.",
+      "description": "For GrowthLog's MVP, I deployed CI-built containers to a VPS with Dokploy, with Cloudflare R2 for object storage.",
       "skills": [
         {
           "name": "Docker",
@@ -230,7 +230,7 @@
     {
       "filename": "Engineering.md",
       "title": "Engineering Practices",
-      "description": "I test against real infrastructure and document the reasoning behind decisions. In open source, I traced a Node module resolution bug in zxcvbn-ts and submitted a fix with a regression test.",
+      "description": "I'm a big believer in integration testing, and I obsess over keeping code simple, modular, and easy to extend for future use cases.",
       "skills": [
         {
           "name": "TypeScript",
@@ -314,7 +314,7 @@
     {
       "filename": "ML.md",
       "title": "Machine Learning",
-      "description": "I learn by building and measuring. In my first ML project, classifying tumour tissue in pathology images, a linear probe on a pathology-specific model reached 0.968 test AUC, against 0.885 for my from-scratch CNN baseline.",
+      "description": "At TKS, I have applied machine learning models to the problem of classifying tissue patches as cancerous (or not), the start of my mission to use AI to revolutionise healthcare.",
       "skills": [
         {
           "name": "Python",
@@ -332,9 +332,9 @@
           "link": "/skills/embeddings"
         },
         {
-          "name": "Linear Probing",
+          "name": "Logistic Regression",
           "level": 0,
-          "link": "/skills/linear-probing"
+          "link": "/skills/logistic-regression"
         },
         {
           "name": "Model Evaluation (ROC AUC)",

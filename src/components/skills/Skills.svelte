@@ -42,7 +42,7 @@
   });
 </script>
 
-<section bind:this={section} class="relative h-[300vh]">
+<section bind:this={section} class="relative h-[200vh]">
   <div class="sticky top-0 h-dvh overflow-hidden">
     <div class="absolute inset-0 z-0" bind:this={container}></div>
 

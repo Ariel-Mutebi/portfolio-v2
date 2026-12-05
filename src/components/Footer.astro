@@ -1,42 +1,29 @@
 ---
 import { Image } from "astro:assets";
-import me from "../assets/me.jpg";
+import lion from "../assets/lion.jpg";
 import footer from "../content/footer.json";
+import Clock from "./footer/Clock.astro";
 
-const { cta, socials } = footer;
+const { socials } = footer;
 ---
 
-<footer class="grid md:grid-cols-[1fr_2fr] gap-12 min-h-dvh bg-viridian-50 p-10 pt-60">
-  <div class="image-grain image-grain-static aspect-4/5">
-    <Image
-      src={me}
-      width={1200}
-      format="webp"
-      quality={70}
-      class="size-full object-cover"
-      alt="Smiling man wearing a white hard hat at a construction site"
-    />
+<footer class="bg-steel-950">
+  <div class="grid md:grid-cols-2">
+    <div class="size-full md:pt-25 md:pl-14 md:border-r-2 md:border-r-steel-800">
+      <Clock />
+    </div>
+
+    <div class="w-full md:p-15">
+      <Image
+        src={lion}
+        alt="A lion facing left"
+        format="webp"
+        class="w-full aspect-square object-cover"
+      />
+    </div>
   </div>
 
-  <div class="flex flex-col justify-start gap-2 sm:gap-5">
-    <h3 class="text-ebony-950 font-bold text-4xl sm:text-6xl">{cta}</h3>
-    <ul>
-      {socials.map(({ icon, text, link }) => (
-        <li class="border-b border-ebony-200">
-          <a
-            href={link}
-            class="relative isolate flex items-end gap-5 p-5 pb-3 font-mono text-2xl sm:text-3xl text-ebony-600
-              font-bold transition-colors duration-150 hover:text-viridian-50 focus-visible:text-viridian-50
-              before:absolute before:inset-0 before:-z-10 before:bg-ebony-600 before:origin-left
-              before:scale-x-0 before:transition-transform before:duration-300 before:ease-[steps(9)]
-              hover:before:scale-x-100 focus-visible:before:scale-x-100 motion-reduce:transition-none
-              motion-reduce:before:transition-none before:will-change-transform"
-          >
-            <img src={icon} alt="" class="size-6 sm:size-12" />
-            {text}
-          </a>
-        </li>
-      ))}
-    </ul>
+  <div class="md:border-t-2 md:border-t-steel-800 overflow-hidden">
+    <h2 class="font-bold text-[16.5dvw] text-steel-600 leading-none text-center">Ariel Mutebi</h2>
   </div>
 </footer>
