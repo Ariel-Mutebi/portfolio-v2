@@ -46,65 +46,58 @@ const { textColor, borderColor, index, platform, path, link } = Astro.props;
 
   gsap.registerPlugin(SplitText);
 
-  document.querySelectorAll("[data-wave-text]").forEach((element) => {
-    const split = SplitText.create(element, {
-      type: "chars",
-      charsClass: "char",
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll("[data-wave-text]").forEach((element) => {
+      const split = SplitText.create(element, {
+        type: "chars",
+        charsClass: "char",
+      });
+
+      element.addEventListener("mouseenter", () => {
+        gsap.fromTo(
+          split.chars,
+          {
+            y: 0,
+          },
+          {
+            keyframes: [
+              { y: -2, duration: 0.1, ease: "power2.out" },
+              { y: 0, duration: 0.2, ease: "power2.inOut" },
+            ],
+            stagger: 0.04,
+            overwrite: true,
+          },
+        );
+      });
     });
 
-    element.addEventListener("mouseenter", () => {
-      gsap.fromTo(
-        split.chars,
-        {
-          y: 0,
-        },
-        {
-          keyframes: [
-            { y: -4, duration: 0.2, ease: "power2.out" },
-            { y: 0, duration: 0.3, ease: "power2.inOut" },
-          ],
-          stagger: 0.04,
+    document.querySelectorAll("a").forEach((link) => {
+      const first = link.querySelector(".arrow-first");
+      const second = link.querySelector(".arrow-second");
+
+      if (!first || !second) return;
+
+      link.addEventListener("mouseenter", () => {
+        gsap.to([first, second], {
+          xPercent: 100,
+          yPercent: -100,
+          duration: 0.8,
+          ease: "power3.inOut",
+          stagger: 0.1,
           overwrite: true,
-        },
-      );
-    });
-  });
+        });
+      });
 
-  document.querySelectorAll("a").forEach((link) => {
-    const first = link.querySelector(".arrow-first");
-    const second = link.querySelector(".arrow-second");
-
-    if (!first || !second) return;
-
-    link.addEventListener("mouseenter", () => {
-      const tl = gsap.timeline();
-
-      tl.to(
-        first,
-        {
-          xPercent: 100,
-          yPercent: -100,
-          duration: 0.4,
+      link.addEventListener("mouseleave", () => {
+        gsap.to([first, second], {
+          xPercent: 0,
+          yPercent: 0,
+          duration: 0.8,
           ease: "power3.inOut",
-        },
-        0,
-      );
-
-      tl.to(
-        second,
-        {
-          xPercent: 100,
-          yPercent: -100,
-          duration: 0.4,
-          ease: "power3.inOut",
-        },
-        0.1,
-      );
-    });
-
-    link.addEventListener("mouseleave", () => {
-      gsap.set(first, { xPercent: 0, yPercent: 0 });
-      gsap.set(second, { xPercent: 0, yPercent: 0 });
+          stagger: 0.1,
+          overwrite: true,
+        });
+      });
     });
   });
 </script>
