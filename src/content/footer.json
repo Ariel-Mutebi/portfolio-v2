@@ -1,23 +1,23 @@
 {
   "socials": [
     {
-      "name": "email",
-      "text": "arielmutebi.social@gmail.com",
+      "platform": "email",
+      "path": "arielmutebi.social@gmail.com",
       "link": "mailto:arielmutebi.social@gmail.com"
     },
     {
-      "name": "calendly",
-      "text": "/arielmutebi-social/30min",
+      "platform": "calendly",
+      "path": "/arielmutebi-social/30min",
       "link": "https://calendly.com/arielmutebi-social/30min"
     },
     {
-      "name": "linkedin",
-      "text": "/in/ariel-robert-mutebi",
+      "platform": "linkedin",
+      "path": "/in/ariel-robert-mutebi",
       "link": "https://www.linkedin.com/in/ariel-robert-mutebi/"
     },
     {
-      "name": "github",
-      "text": "/ariel-mutebi",
+      "platform": "github",
+      "path": "/ariel-mutebi",
       "link": "https://github.com/Ariel-Mutebi"
     }
   ]

@@ -1,0 +1,28 @@
+---
+import arrowUpRight from "../../assets/arrow-up-right.svg?raw";
+
+interface Props {
+  textColor: "text-ebony-700" | "text-steel-200";
+  borderColor: "border-t-ebony-400" | "border-t-steel-600";
+  index: number;
+  platform: string;
+  path: string;
+  link: string;
+}
+
+const { textColor, borderColor, index, platform, path, link } = Astro.props;
+---
+
+<a
+  href={link}
+  class:list={[
+    "grid grid-cols-[26px_1fr_24px] md:grid-cols-[26px_100px_1fr_24px] max-w-200 p-4 gap-8 border-t-2 text-xl",
+    borderColor,
+    textColor,
+  ]}
+>
+  <span class="font-mono">{String(index).padStart(2, "0")}</span>
+  <span class="font-mono font-bold uppercase">{platform}</span>
+  <span class="hidden md:block">{path}</span>
+  <Fragment set:html={arrowUpRight} />
+</a>
