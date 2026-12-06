@@ -14,7 +14,10 @@ const description =
   <div class="px-3 sm:px-8 bg-pollen-50">
     <h2 class="text-ebony-600 text-3xl py-4 sm:py-8">Contact</h2>
     <div class="flex flex-col-reverse items-start gap-4 sm:flex-row">
-      <h1 class="text-ebony-800 text-[max(3.75rem,10dvw)] leading-[1.1] font-extrabold flex-1">
+      <h1
+        id="headline"
+        class="invisible text-ebony-800 text-[max(3.75rem,10dvw)] leading-[1.1] font-extrabold flex-1"
+      >
         Open to Remote Roles
       </h1>
       <Image
@@ -39,3 +42,114 @@ const description =
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  import { gsap } from "gsap";
+  import { SplitText } from "gsap/SplitText";
+  import { getCSSColorValue } from "../lib/colors.ts";
+
+  gsap.registerPlugin(SplitText);
+  const headline = document.getElementById("headline")!;
+
+  const palette = [
+    getCSSColorValue("--color-chilli-400"),
+    getCSSColorValue("--color-viridian-400"),
+    getCSSColorValue("--color-steel-400"),
+    getCSSColorValue("--color-pollen-400"),
+    getCSSColorValue("--color-ebony-400"),
+  ];
+
+  const baseColor = getCSSColorValue("--color-ebony-800");
+
+  await document.fonts.ready;
+
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    let ready = false;
+
+    SplitText.create(headline, {
+      type: "words,chars",
+      charsClass: "char",
+      autoSplit: true,
+      onSplit(self) {
+        gsap.set(headline, { visibility: "visible" });
+        gsap.set([self.words, self.chars], { display: "inline-block" });
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            ready = true;
+          },
+        });
+
+        // Pop in: small lift, tiny tilt, gentle overshoot
+        tl.from(self.chars, {
+          yPercent: 45,
+          scale: 0.7,
+          rotation: () => gsap.utils.random(-8, 8),
+          opacity: 0,
+          duration: 1.1,
+          ease: "elastic.out(1, 0.55)",
+          stagger: { each: 0.04, from: "start" },
+        });
+
+        // Each letter starts in a palette color, then settles to ebony
+        tl.fromTo(
+          self.chars,
+          { color: (i: number) => palette[i % palette.length] },
+          {
+            color: baseColor,
+            duration: 0.7,
+            ease: "power1.inOut",
+            stagger: { each: 0.04, from: "start" },
+          },
+          0.25,
+        );
+
+        return tl;
+      },
+    });
+
+    // Hover / tap: little color-flash bounce on a single letter
+    const onPointerOver = (e: PointerEvent) => {
+      if (!ready) return;
+      const char = (e.target as HTMLElement).closest<HTMLElement>(".char");
+      if (!char) return;
+
+      gsap
+        .timeline({
+          defaults: {
+            overwrite: "auto",
+          },
+        })
+        .to(char, {
+          yPercent: -10,
+          scale: 1.08,
+          rotation: gsap.utils.random(-6, 6),
+          color: gsap.utils.random(palette),
+          duration: 0.18,
+          ease: "power2.out",
+        })
+        .to(char, {
+          yPercent: 0,
+          scale: 1,
+          rotation: 0,
+          duration: 1,
+          ease: "elastic.out(1, 0.4)",
+        })
+        .to(
+          char,
+          { color: baseColor, duration: 0.8, ease: "power1.inOut" },
+          0.3,
+        );
+    };
+
+    headline.addEventListener("pointerover", onPointerOver);
+    return () => headline.removeEventListener("pointerover", onPointerOver);
+  });
+
+  // Reduced motion: just show it
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    gsap.set(headline, { visibility: "visible" });
+  });
+</script>
