@@ -11,7 +11,7 @@
   const item = $derived(work[selected]);
 </script>
 
-<div class="h-80 w-[min(500px,90dvw)] rounded-t-3xl glass p-10 pointer-events-auto">
+<div class="h-80 w-[min(500px,90dvw)] rounded-t-3xl glass p-8 pointer-events-auto">
   {#key selected}
     <div class="grid gap-4" in:fade={{ duration: 400 }}>
       <div class="grid gap-2">

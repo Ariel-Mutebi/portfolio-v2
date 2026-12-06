@@ -3,17 +3,30 @@ import { Image } from "astro:assets";
 import lion from "../../assets/lion.jpg";
 import footer from "../../content/footer.json";
 import Clock from "./Clock.astro";
+import Social from "./Social.astro";
 
 const { socials } = footer;
 ---
 
 <footer class="bg-steel-950">
   <div class="grid md:grid-cols-2">
-    <div class="size-full md:pt-25 md:pl-14 md:border-r-2 md:border-r-steel-800">
+    <div class="size-full pt-25 px-5 md:pl-14 md:pr-0 md:border-r-2 md:border-r-steel-800">
       <Clock />
+      <div class="mt-10">
+        {socials.map(({ platform, path, link }, index) => (
+          <Social
+            {platform}
+            {path}
+            {link}
+            index={index + 1}
+            textColor="text-steel-200"
+            borderColor="border-t-steel-600"
+          />
+        ))}
+      </div>
     </div>
 
-    <div class="w-full md:p-15">
+    <div class="w-full p-5 pt-10 pb-20 md:p-15">
       <Image
         src={lion}
         alt="A lion facing left"
@@ -24,6 +37,8 @@ const { socials } = footer;
   </div>
 
   <div class="md:border-t-2 md:border-t-steel-800 overflow-hidden">
-    <h2 class="font-bold text-[16.5dvw] text-steel-600 leading-none text-center">Ariel Mutebi</h2>
+    <h2 class="font-bold text-[16.5dvw] text-steel-600 leading-none text-center">
+      Ariel Mutebi
+    </h2>
   </div>
 </footer>
