@@ -1,5 +1,5 @@
 ---
-title: "Ariel Robert Mutebi | About"
+title: "About Ariel"
 description: "I used to dream of being an aerodynamicist at Porsche, until I discovered web development."
 ---
 

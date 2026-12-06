@@ -15,6 +15,7 @@ const { textColor, borderColor, index, platform, path, link } = Astro.props;
 
 <a
   href={link}
+  target="_blank"
   class:list={[
     "grid grid-cols-[26px_1fr_24px] lg:grid-cols-[26px_100px_1fr_24px] max-w-200 p-4 gap-8 border-t-2",
     borderColor,
@@ -23,7 +24,7 @@ const { textColor, borderColor, index, platform, path, link } = Astro.props;
 >
   <span class="font-mono">{String(index).padStart(2, "0")}</span>
   <span class="font-mono font-bold uppercase">{platform}</span>
-  <span class="hidden lg:block" data-wave-text>
+  <span class="hidden lg:block wave-text">
     {path}
   </span>
 
@@ -47,7 +48,7 @@ const { textColor, borderColor, index, platform, path, link } = Astro.props;
   gsap.registerPlugin(SplitText);
 
   document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll("[data-wave-text]").forEach((element) => {
+    document.querySelectorAll(".wave-text").forEach((element) => {
       const split = SplitText.create(element, {
         type: "chars",
         charsClass: "char",

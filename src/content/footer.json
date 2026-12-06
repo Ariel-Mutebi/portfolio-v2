@@ -19,6 +19,11 @@
       "platform": "github",
       "path": "/ariel-mutebi",
       "link": "https://github.com/Ariel-Mutebi"
+    },
+    {
+      "platform": "resume",
+      "path": "/Ariel-Resume.pdf",
+      "link": "/Ariel-Resume.pdf"
     }
   ]
 }

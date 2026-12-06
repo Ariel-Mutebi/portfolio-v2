@@ -17,13 +17,17 @@ export default defineConfig({
             provider: fontProviders.google(),
             name: 'Bricolage Grotesque',
             cssVariable: '--font-bricolage',
+            weights: ['200 800'],
+            styles: ['normal'],
             fallbacks: ['sans-serif'],
         },
         {
             provider: fontProviders.google(),
             name: 'JetBrains Mono',
             cssVariable: '--font-jetbrains',
-            fallbacks: ['monospace']
+            weights: ['100 800'],
+            styles: ['normal'],
+            fallbacks: ['monospace'],
         }
     ],
 });
