@@ -1,6 +1,5 @@
 <div
   id="page-loader"
-  transition:persist
   role="status"
   aria-label="Loading"
   class="fixed inset-0 z-50 grid place-items-center bg-ebony-50
@@ -14,22 +13,18 @@
   </p>
 </div>
 
-<script is:inline>
-  {
-    function onLoad() {
-      const loader = document.getElementById("page-loader");
-      const hide = () => (loader.dataset.ready = "");
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const loader = document.getElementById("page-loader")!;
+    const hide = () => (loader.dataset.ready = "");
 
-      // The hero of the index page has data to load, after the initial page load.
-      if (document.querySelector("[data-await-ready]")) {
-        addEventListener("page-ready", hide, { once: true });
-      } else {
-        hide();
-      }
+    // The hero of the index page has data to load, after the initial page load.
+    if (document.querySelector("[data-await-ready]")) {
+      addEventListener("page-ready", hide, { once: true });
+    } else {
+      hide();
     }
-
-    document.addEventListener("astro:page-load", onLoad);
-  }
+  });
 </script>
 
 <style>

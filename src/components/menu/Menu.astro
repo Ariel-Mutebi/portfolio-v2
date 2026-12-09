@@ -5,51 +5,53 @@ import Button from "./Button.astro";
 const { links } = menu;
 ---
 
-<Button
-  label="MENU"
-  id="open-menu"
-  aria-haspopup="dialog"
-  class="fixed z-40 top-6 right-6 text-ebony-400 mix-blend-difference"
-/>
+<div transition:persist>
+  <Button
+    label="MENU"
+    id="open-menu"
+    aria-haspopup="dialog"
+    class="fixed z-40 top-6 right-6 text-ebony-400 mix-blend-difference"
+  />
 
-<dialog
-  id="menu"
-  aria-label="Site menu"
-  class:list={[
-    /** Panel */
-    "fixed inset-y-0 right-0 left-auto z-50 w-[80dvw] max-w-150 h-dvh max-h-none bg-steel-900",
-    /** Slide */
-    "translate-x-full open:translate-x-0 starting:open:translate-x-full data-closing:translate-x-full",
-    "transition-[translate] duration-200 ease-[ease] motion-reduce:transition-none",
-    /** Backdrop blur */
-    "backdrop:bg-transparent backdrop:backdrop-blur-xs",
-    "starting:open:backdrop:backdrop-blur-[0px] data-closing:backdrop:backdrop-blur-[0px]",
-    "backdrop:transition-[backdrop-filter] backdrop:duration-200 motion-reduce:backdrop:transition-none",
-  ]}
->
-  <nav class="py-10 px-5 md:px-10">
-    <Button
-      label="CLOSE"
-      id="close-menu"
-      class="text-chilli-400 mb-5 md:mb-10"
-    />
-    <ul class="flex flex-col gap-5 md:gap-10">
-      {links.map(({ href, label }) => (
-        <li>
-          <a
-            class="relative inline-block text-steel-200 hover:text-white transition-colors duration-300
+  <dialog
+    id="menu"
+    aria-label="Site menu"
+    class:list={[
+      /** Panel */
+      "fixed inset-y-0 right-0 left-auto z-50 w-[80dvw] max-w-150 h-dvh max-h-none bg-steel-900",
+      /** Slide */
+      "translate-x-full open:translate-x-0 starting:open:translate-x-full data-closing:translate-x-full",
+      "transition-[translate] duration-200 ease-[ease] motion-reduce:transition-none",
+      /** Backdrop blur */
+      "backdrop:bg-transparent backdrop:backdrop-blur-xs",
+      "starting:open:backdrop:backdrop-blur-[0px] data-closing:backdrop:backdrop-blur-[0px]",
+      "backdrop:transition-[backdrop-filter] backdrop:duration-200 motion-reduce:backdrop:transition-none",
+    ]}
+  >
+    <nav class="py-10 px-5 md:px-10">
+      <Button
+        label="CLOSE"
+        id="close-menu"
+        class="text-chilli-400 mb-5 md:mb-10"
+      />
+      <ul class="flex flex-col gap-5 md:gap-10">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              class="relative inline-block text-steel-200 hover:text-white transition-colors duration-300
               text-4xl md:text-6xl after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current
               after:origin-left after:scale-x-0 after:transition-transform after:duration-300
               hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
-            {href}
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-</dialog>
+              {href}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </dialog>
+</div>
 
 <script>
   document.addEventListener("astro:page-load", () => {
