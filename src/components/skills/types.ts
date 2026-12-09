@@ -1,7 +1,6 @@
 export interface Skill {
   name: string;
   level: number;
-  link: string;
 }
 
 export interface File {

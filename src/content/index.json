@@ -13,23 +13,19 @@
       "skills": [
         {
           "name": "Svelte",
-          "level": 2,
-          "link": "/skills/svelte"
+          "level": 2
         },
         {
           "name": "React",
-          "level": 2,
-          "link": "/skills/react"
+          "level": 2
         },
         {
           "name": "React Router",
-          "level": 2,
-          "link": "/skills/react-router"
+          "level": 2
         },
         {
           "name": "Astro",
-          "level": 2,
-          "link": "/skills/astro"
+          "level": 2
         },
         {
           "name": "Tailwind",
@@ -38,48 +34,39 @@
         },
         {
           "name": "Mantine",
-          "level": 2,
-          "link": "/skills/mantine"
+          "level": 2
         },
         {
           "name": "Figma",
-          "level": 2,
-          "link": "/skills/figma"
+          "level": 2
         },
         {
           "name": "MUI",
-          "level": 1,
-          "link": "/skills/mui"
+          "level": 1
         },
         {
           "name": "Vite",
-          "level": 1,
-          "link": "/skills/vite"
+          "level": 1
         },
         {
           "name": "D3.js",
-          "level": 1,
-          "link": "/skills/d3"
+          "level": 1
         },
         {
           "name": "GSAP",
-          "level": 1,
-          "link": "/skills/gsap"
+          "level": 1
         },
         {
           "name": "Three.js",
-          "level": 1,
-          "link": "/skills/three-js"
+          "level": 1
         },
         {
           "name": "OGL",
-          "level": 1,
-          "link": "/skills/ogl"
+          "level": 1
         },
         {
           "name": "GLSL",
-          "level": 0,
-          "link": "/skills/glsl"
+          "level": 0
         }
       ]
     },
@@ -89,89 +76,72 @@
       "description": "I build back ends with type-safe APIs, validated inputs, and background jobs. My experience spans Mapka, a GIS mapping platform, and GrowthLog, a blogging platform I built.",
       "skills": [
         {
-          "name": "Node",
-          "level": 2,
-          "link": "/skills/node"
+          "name": "NodeJS",
+          "level": 2
         },
         {
           "name": "Fastify",
-          "level": 2,
-          "link": "/skills/fastify"
+          "level": 2
         },
         {
           "name": "REST APIs",
-          "level": 2,
-          "link": "/skills/rest-apis"
+          "level": 2
         },
         {
           "name": "tRPC",
-          "level": 2,
-          "link": "/skills/trpc"
+          "level": 2
         },
         {
           "name": "PostgreSQL",
-          "level": 2,
-          "link": "/skills/postgresql"
+          "level": 2
         },
         {
           "name": "Prisma ORM",
-          "level": 2,
-          "link": "/skills/prisma-orm"
+          "level": 2
         },
         {
           "name": "Drizzle ORM",
-          "level": 2,
-          "link": "/skills/drizzle-orm"
+          "level": 2
         },
         {
           "name": "Authentication & Sessions",
-          "level": 2,
-          "link": "/skills/authentication"
+          "level": 2
         },
         {
           "name": "API Security",
-          "level": 2,
-          "link": "/skills/api-security"
+          "level": 2
         },
         {
           "name": "Background Jobs",
-          "level": 2,
-          "link": "/skills/background-jobs"
+          "level": 2
         },
         {
           "name": "BullMQ",
-          "level": 2,
-          "link": "/skills/bullmq"
+          "level": 2
         },
         {
           "name": "Microservices",
-          "level": 2,
-          "link": "/skills/microservices"
+          "level": 2
         },
         {
           "name": "S3 Object Storage",
-          "level": 2,
-          "link": "/skills/object-storage"
+          "level": 2
         },
         {
           "name": "AI Integration",
-          "level": 1,
-          "link": "/skills/ai-integration"
+          "level": 1
         },
         {
           "name": "Convex",
-          "level": 1,
-          "link": "/skills/convex"
+          "level": 1
         },
         {
           "name": "Redis",
-          "level": 1,
-          "link": "/skills/redis"
+          "level": 1
         },
         {
           "name": "Hono",
-          "level": 1,
-          "link": "/skills/hono"
+          "level": 1
         }
       ]
     },
@@ -182,48 +152,35 @@
       "skills": [
         {
           "name": "Docker",
-          "level": 2,
-          "link": "/skills/docker"
+          "level": 2
         },
         {
           "name": "Docker Compose",
-          "level": 2,
-          "link": "/skills/docker-compose"
+          "level": 2
         },
         {
           "name": "GitHub Actions",
-          "level": 2,
-          "link": "/skills/github-actions"
+          "level": 2
         },
         {
           "name": "Dokploy",
-          "level": 2,
-          "link": "/skills/dokploy"
+          "level": 2
         },
         {
           "name": "Cloudflare R2",
-          "level": 2,
-          "link": "/skills/cloudflare-r2"
+          "level": 2
         },
         {
           "name": "Cloudflare Workers",
-          "level": 1,
-          "link": "/skills/cloudflare-workers"
+          "level": 1
         },
         {
           "name": "Traefik",
-          "level": 1,
-          "link": "/skills/traefik"
-        },
-        {
-          "name": "Caddy",
-          "level": 1,
-          "link": "/skills/caddy"
+          "level": 1
         },
         {
           "name": "Managing a VPS",
-          "level": 1,
-          "link": "/skills/vps"
+          "level": 1
         }
       ]
     },
@@ -234,53 +191,43 @@
       "skills": [
         {
           "name": "TypeScript",
-          "level": 2,
-          "link": "/skills/typescript"
+          "level": 2
         },
         {
           "name": "Monorepos",
-          "level": 2,
-          "link": "/skills/monorepos"
+          "level": 2
         },
         {
           "name": "Integration Testing",
-          "level": 2,
-          "link": "/skills/integration-testing"
+          "level": 2
         },
         {
           "name": "Testcontainers",
-          "level": 2,
-          "link": "/skills/testcontainers"
+          "level": 2
         },
         {
           "name": "SOLID design principles",
-          "level": 2,
-          "link": "/skills/solid-design"
+          "level": 2
         },
         {
           "name": "Object-Oriented Programming",
-          "level": 2,
-          "link": "/skills/oop"
+          "level": 2
         },
         {
           "name": "Functional programming",
-          "level": 2,
-          "link": "/skills/functional"
+          "level": 2
         },
         {
           "name": "Technical Documentation",
-          "level": 1,
-          "link": "/skills/technical-documentation"
+          "level": 1
         },
         {
           "name": "npm Package Publishing",
-          "level": 1,
-          "link": "/skills/npm-publishing"
+          "level": 1
         },
         {
           "name": "Open Source Contribution",
-          "level": 1,
-          "link": "/skills/open-source"
+          "level": 1
         }
       ]
     },
@@ -291,23 +238,19 @@
       "skills": [
         {
           "name": "Spatially-Adaptive Density Crawlers",
-          "level": 2,
-          "link": "/skills/crawlers"
+          "level": 2
         },
         {
           "name": "Heightmap Processing",
-          "level": 1,
-          "link": "/skills/heightmap-processing"
+          "level": 1
         },
         {
           "name": "Geospatial Data Pipelines",
-          "level": 1,
-          "link": "/skills/geospatial-pipelines"
+          "level": 1
         },
         {
           "name": "Algorithm Visualisation",
-          "level": 1,
-          "link": "/skills/algorithm-visualisation"
+          "level": 1
         }
       ]
     },
@@ -318,28 +261,23 @@
       "skills": [
         {
           "name": "Python",
-          "level": 0,
-          "link": "/skills/python"
+          "level": 0
         },
         {
           "name": "CNNs",
-          "level": 0,
-          "link": "/skills/cnns"
+          "level": 0
         },
         {
           "name": "Embeddings",
-          "level": 0,
-          "link": "/skills/embeddings"
+          "level": 0
         },
         {
           "name": "Logistic Regression",
-          "level": 0,
-          "link": "/skills/logistic-regression"
+          "level": 0
         },
         {
-          "name": "Model Evaluation (ROC AUC)",
-          "level": 0,
-          "link": "/skills/model-evaluation"
+          "name": "Model Evaluation",
+          "level": 0
         }
       ]
     }
