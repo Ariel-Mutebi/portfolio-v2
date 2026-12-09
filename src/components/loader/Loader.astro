@@ -1,0 +1,43 @@
+---
+import BlockReveal from "./Reveal.astro";
+import TypedText from "./Typed.astro";
+---
+
+<div
+  id="page-loader"
+  role="status"
+  aria-label="Loading"
+  class="group fixed inset-0 z-50 grid place-items-center
+    data-ready:pointer-events-none data-gone:hidden"
+>
+  <BlockReveal />
+
+  <p
+    class="relative font-mono text-sm text-ebony-700
+      transition-opacity duration-150 ease-[steps(3)] group-data-ready:opacity-0"
+  >
+    <span class="text-pollen-600">&gt;</span>
+    <TypedText text="init portfolio" />
+  </p>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const loader = document.getElementById("page-loader")!;
+    const hide = () => (loader.dataset.ready = "");
+
+    // The hero of the index page has data to load, after the initial page load.
+    if (document.querySelector("[data-await-ready]")) {
+      addEventListener("page-ready", hide, { once: true });
+    } else {
+      hide();
+    }
+  });
+
+  // Once the last block has finished clearing, take the loader out of the layout.
+  document.addEventListener("animationend", (e) => {
+    if ((e.target as HTMLElement).hasAttribute("data-last")) {
+      document.getElementById("page-loader")!.dataset.gone = "";
+    }
+  });
+</script>

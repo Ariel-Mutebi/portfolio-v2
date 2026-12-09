@@ -1,0 +1,53 @@
+---
+interface Props {
+  text: string;
+  duration?: number;
+}
+
+const { text, duration = 2 } = Astro.props;
+---
+
+<span
+  class="typed"
+  style={`--chars: ${text.length}; --duration: ${duration}s`}>{text}</span
+><span class="caret"></span>
+
+<style>
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    width: 0;
+    animation: type var(--duration) steps(var(--chars)) forwards; /* runs once, then holds */
+  }
+  .caret {
+    display: inline-block;
+    width: 1ch;
+    height: 1.2em;
+    vertical-align: bottom;
+    background: var(--color-ebony-950);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes type {
+    to {
+      width: calc(var(--chars) * 1ch);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typed {
+      animation: none;
+      width: auto;
+    }
+    .caret {
+      animation: none;
+    }
+  }
+</style>

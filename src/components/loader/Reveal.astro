@@ -1,0 +1,79 @@
+---
+interface Props {
+  /** Number of equal-width columns */
+  count?: number;
+  /** Delay between each column starting, in ms */
+  stagger?: number;
+  /** How long each column takes to clear, in ms */
+  duration?: number;
+  /** Number of vertical chunks each column clears in */
+  steps?: number;
+}
+
+const {
+  count = 6,
+  stagger = 100,
+  duration = 600,
+  steps = 10,
+} = Astro.props;
+
+// goes from right-to-left
+const order = (i: number) => count - 1 - i;
+---
+
+<div
+  class="reveal"
+  aria-hidden="true"
+  style={`
+    grid-template-columns: repeat(${count}, 1fr);
+    --stagger: ${stagger}ms;
+    --duration: ${duration}ms;
+    --steps: ${steps};
+  `}
+>
+  {Array.from({ length: count }, (_, i) => (
+    <div
+      class="block"
+      style={`--order: ${order(i)}`}
+      data-last={order(i) === count - 1 ? "" : undefined}
+    />
+  ))}
+</div>
+
+<style>
+  .reveal {
+    position: absolute;
+    inset: 0;
+    display: grid;
+  }
+
+  .block {
+    background: var(--color-ebony-50);
+    /* 1px shadow in the same colour hides sub-pixel seams between columns */
+    box-shadow: 1px 0 0 0 var(--color-ebony-50);
+    /* Shrink towards the top edge, so the bottom edge climbs upward */
+    transform-origin: top;
+  }
+
+  :global([data-ready]) .block {
+    animation: reveal var(--duration) steps(var(--steps), jump-end)
+      calc(var(--order) * var(--stagger)) forwards;
+  }
+
+  @keyframes reveal {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(0);
+    }
+  }
+
+  /* No wipe, but still finish instantly so animationend fires */
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-ready]) .block {
+      animation-duration: 1ms;
+      animation-delay: 0s;
+    }
+  }
+</style>
